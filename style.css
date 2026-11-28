@@ -1,0 +1,1873 @@
+
+/* ==========================================
+   THE SYSTEM — SOLO LEVELING UI
+   PHASE 1: VISUAL DESIGN
+========================================== */
+
+
+/* 1. GLOBAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #030813;
+    --panel: #081629;
+    --panel-light: #0c1e35;
+
+    --blue: #28a9ff;
+    --blue-light: #73c9ff;
+    --blue-dark: #0873ce;
+
+    --text: #e8f5ff;
+    --muted: #7894ae;
+
+    --border: rgba(40, 169, 255, 0.25);
+    --glow: rgba(40, 169, 255, 0.18);
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+
+    font-family: 'Rajdhani', sans-serif;
+
+    min-height: 100vh;
+
+    background-image:
+        radial-gradient(
+            ellipse at top,
+            rgba(16, 91, 160, 0.18),
+            transparent 60%
+        );
+}
+
+
+/* 2. MAIN CONTAINER */
+
+.system-container {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: auto;
+
+    min-height: 100vh;
+
+    padding: 22px 25px 110px;
+}
+
+
+/* 3. HEADER */
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 22px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.system-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.logo-symbol {
+    color: var(--blue);
+    font-size: 27px;
+
+    text-shadow: 0 0 15px var(--blue);
+}
+
+.system-status {
+    color: var(--blue-light);
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    background: #25ff9b;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 10px #25ff9b;
+}
+
+
+/* 4. PLAYER SECTION */
+
+.player-section {
+    margin-top: 30px;
+}
+
+.section-label {
+    color: var(--blue-light);
+
+    font-size: 12px;
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+}
+
+.player-card {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 24px;
+
+    background: linear-gradient(
+        120deg,
+        #0b2039,
+        #071426
+    );
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 25px var(--glow),
+        inset 0 0 20px rgba(40,169,255,0.04);
+}
+
+.player-avatar {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid var(--blue);
+
+    border-radius: 50%;
+
+    color: var(--blue-light);
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+
+    box-shadow:
+        0 0 15px var(--blue),
+        inset 0 0 15px var(--glow);
+}
+
+.player-info {
+    flex: 1;
+}
+
+.player-info h1 {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 21px;
+    letter-spacing: 2px;
+}
+
+.player-rank {
+    margin-top: 7px;
+
+    color: var(--blue-light);
+
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.player-title {
+    margin-top: 5px;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.level-display {
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.level-display span {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.level-display strong {
+    color: var(--blue-light);
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 36px;
+
+    text-shadow: 0 0 15px var(--blue);
+}
+
+
+/* 5. EXPERIENCE BAR */
+
+.xp-section {
+    margin-top: 22px;
+}
+
+.xp-labels {
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    margin-bottom: 10px;
+}
+
+.xp-labels span:last-child {
+    color: var(--blue-light);
+}
+
+.xp-track {
+    width: 100%;
+    height: 9px;
+
+    background: #14263a;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.xp-progress {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--blue-dark),
+        var(--blue-light)
+    );
+
+    border-radius: 20px;
+
+    box-shadow: 0 0 12px var(--blue);
+
+    transition: width 0.5s ease;
+}
+
+.xp-message {
+    margin-top: 9px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* 6. SECTION HEADINGS */
+
+.attributes-section,
+.quests-section,
+.main-quest-section {
+    margin-top: 38px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 14px;
+    letter-spacing: 2px;
+
+    color: var(--blue-light);
+}
+
+.section-heading span {
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+/* 7. ATTRIBUTE GRID */
+
+.attributes-grid {
+    display: grid;
+
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 12px;
+}
+
+.attribute-card {
+    min-height: 125px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    transition: 0.25s;
+}
+
+.attribute-card:hover {
+    border-color: var(--blue);
+
+    box-shadow: 0 0 18px var(--glow);
+
+    transform: translateY(-3px);
+}
+
+.attribute-icon {
+    color: var(--blue-light);
+    font-size: 21px;
+}
+
+.attribute-name {
+    color: var(--muted);
+
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    text-align: center;
+}
+
+.attribute-card strong {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 22px;
+
+    color: var(--blue-light);
+}
+
+
+/* 8. DAILY QUESTS */
+
+.quest-count {
+    color: var(--blue-light) !important;
+}
+
+.quest-container {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.quest-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 17px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+    transition: 0.2s;
+}
+
+.quest-card:hover {
+    border-color: var(--blue);
+}
+
+.quest-card.completed {
+    opacity: 0.55;
+    border-color: #25ff9b;
+}
+
+.quest-info {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.quest-checkbox {
+    width: 19px;
+    height: 19px;
+
+    accent-color: var(--blue);
+
+    cursor: pointer;
+}
+
+.quest-name {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.quest-reward {
+    color: var(--blue-light);
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+
+    white-space: nowrap;
+}
+
+.quest-footer {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 17px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+
+/* 9. MAIN QUEST */
+
+.main-quest-tag {
+    color: #ffcf69 !important;
+}
+
+.main-quest-card {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 22px;
+
+    background: linear-gradient(
+        110deg,
+        #102541,
+        #091629
+    );
+
+    border: 1px solid rgba(40,169,255,0.4);
+
+    border-radius: 12px;
+}
+
+.main-quest-icon {
+    color: #ffcf69;
+
+    font-size: 30px;
+
+    text-shadow: 0 0 15px #ffcf69;
+}
+
+.main-quest-card h3 {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.main-quest-card p {
+    margin-top: 7px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+/* 10. SYSTEM NOTIFICATION */
+
+.system-message {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 30px;
+    padding: 20px;
+
+    background: rgba(15, 70, 120, 0.15);
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+}
+
+.message-icon {
+    color: var(--blue-light);
+
+    font-size: 25px;
+
+    text-shadow: 0 0 12px var(--blue);
+}
+
+.message-heading {
+    color: var(--blue-light);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.system-message p {
+    margin-top: 6px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+/* 11. BOTTOM NAVIGATION */
+
+.bottom-navigation {
+    position: fixed;
+
+    bottom: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: 1000px;
+
+    display: flex;
+    justify-content: space-around;
+
+    padding: 13px 10px;
+
+    background: rgba(3, 12, 26, 0.96);
+
+    border-top: 1px solid var(--border);
+
+    backdrop-filter: blur(15px);
+
+    z-index: 100;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 5px;
+
+    background: none;
+    border: none;
+
+    color: var(--muted);
+
+    cursor: pointer;
+
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.nav-item span {
+    font-size: 20px;
+}
+
+.nav-item small {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.nav-item.active {
+    color: var(--blue-light);
+
+    text-shadow: 0 0 10px var(--blue);
+}
+
+
+/* 12. RESPONSIVE MOBILE DESIGN */
+
+@media (max-width: 650px) {
+
+    .system-container {
+        padding: 17px 15px 100px;
+    }
+
+    .system-logo {
+        font-size: 13px;
+    }
+
+    .system-status {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .player-card {
+        gap: 13px;
+        padding: 17px;
+    }
+
+    .player-avatar {
+        width: 58px;
+        height: 58px;
+        font-size: 12px;
+    }
+
+    .player-info h1 {
+        font-size: 15px;
+    }
+
+    .level-display strong {
+        font-size: 29px;
+    }
+
+    .attributes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .attribute-card {
+        min-height: 110px;
+    }
+
+    .attribute-card:last-child {
+        grid-column: span 2;
+    }
+
+    .section-heading h2 {
+        font-size: 12px;
+    }
+
+    .quest-card {
+        padding: 14px 11px;
+    }
+
+    .quest-name {
+        font-size: 13px;
+    }
+
+    .quest-reward {
+        font-size: 10px;
+    }
+
+}
+
+
+/* 13. SMALL PHONE SUPPORT */
+
+@media (max-width: 360px) {
+
+    .player-avatar {
+        width: 48px;
+        height: 48px;
+    }
+
+    .player-info h1 {
+        font-size: 12px;
+    }
+
+    .player-rank {
+        font-size: 10px;
+    }
+
+    .player-title {
+        font-size: 11px;
+    }
+
+    .system-logo {
+        font-size: 11px;
+    }
+
+    .system-status {
+        font-size: 8px;
+    }
+
+}
+
+
+/* 14. ANIMATIONS */
+
+@keyframes systemPulse {
+
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(40,169,255,0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(40,169,255,0.35);
+    }
+
+}
+
+.player-card {
+    animation: systemPulse 4s infinite;
+}
+
+
+/* 15. SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--blue-dark);
+    border-radius: 10px;
+}
+
+/* ==========================================
+   PHASE 2 — PLAYER DEVELOPMENT PROFILE
+========================================== */
+
+.profile-section {
+    margin-top: 38px;
+    padding-bottom: 25px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.profile-stat-card {
+    background: linear-gradient(
+        135deg,
+        #0c2340,
+        #071426
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    transition: 0.25s;
+}
+
+.profile-stat-card:hover {
+    border-color: var(--blue);
+
+    box-shadow: 0 0 18px var(--glow);
+}
+
+.profile-stat-label {
+    color: var(--muted);
+
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.profile-stat-card strong {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 27px;
+
+    color: var(--blue-light);
+
+    text-shadow: 0 0 12px var(--glow);
+}
+
+.profile-details {
+    margin-top: 25px;
+
+    padding: 20px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+}
+
+.profile-details h3 {
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 12px;
+
+    letter-spacing: 1.5px;
+
+    color: var(--blue-light);
+
+    margin-bottom: 20px;
+}
+
+#playerTitle {
+    color: var(--blue-light);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 15px;
+
+    letter-spacing: 2px;
+}
+
+
+/* ATTRIBUTE PROGRESS BARS */
+
+.attribute-progress-item {
+    margin-bottom: 18px;
+}
+
+.attribute-progress-header {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 8px;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+}
+
+.attribute-progress-header span:first-child {
+    color: var(--text);
+}
+
+.attribute-progress-header span:last-child {
+    color: var(--blue-light);
+}
+
+.attribute-progress-track {
+    width: 100%;
+    height: 7px;
+
+    background: #172a40;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.attribute-progress-fill {
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--blue-dark),
+        var(--blue-light)
+    );
+
+    box-shadow: 0 0 12px var(--blue);
+
+    border-radius: 20px;
+
+    transition: width 0.5s ease;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+
+    .profile-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .profile-stat-card {
+        padding: 15px;
+    }
+
+    .profile-stat-card strong {
+        font-size: 22px;
+    }
+
+    .profile-details {
+        padding: 16px;
+    }
+
+}
+
+/* ==========================================
+   PHASE 2.2 — STREAK SYSTEM
+========================================== */
+
+.streak-section,
+.achievement-section,
+.skills-section {
+    margin-top: 38px;
+}
+
+.streak-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 23px;
+
+    background: linear-gradient(
+        120deg,
+        #102b49,
+        #071629
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 0 20px var(--glow);
+}
+
+.streak-fire {
+    font-size: 38px;
+
+    filter: drop-shadow(
+        0 0 12px rgba(255, 140, 40, 0.5)
+    );
+}
+
+.streak-info {
+    flex: 1;
+}
+
+.streak-info strong {
+    display: block;
+
+    color: var(--blue-light);
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 19px;
+}
+
+.streak-info p {
+    margin-top: 7px;
+
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.streak-best {
+    text-align: center;
+}
+
+.streak-best span {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.streak-best strong {
+    display: block;
+
+    margin-top: 6px;
+
+    color: var(--blue-light);
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 25px;
+}
+
+.streak-message {
+    margin-top: 12px;
+
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   ACHIEVEMENT SYSTEM
+========================================== */
+
+.achievement-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 13px;
+}
+
+.achievement-card {
+    position: relative;
+
+    min-height: 150px;
+
+    padding: 18px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    transition: 0.25s;
+}
+
+.achievement-card.unlocked {
+    border-color: var(--blue);
+
+    background: linear-gradient(
+        140deg,
+        #102d4b,
+        #081629
+    );
+
+    box-shadow: 0 0 15px var(--glow);
+}
+
+.achievement-card.locked {
+    opacity: 0.55;
+    filter: saturate(0.5);
+}
+
+.achievement-card:hover {
+    transform: translateY(-3px);
+}
+
+.achievement-icon {
+    font-size: 27px;
+}
+
+.achievement-card h3 {
+    color: var(--blue-light);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.achievement-card p {
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.achievement-status {
+    margin-top: auto;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    color: var(--muted);
+}
+
+.achievement-card.unlocked .achievement-status {
+    color: #25ff9b;
+}
+
+
+/* ==========================================
+   SKILL UNLOCK SYSTEM
+========================================== */
+
+.skills-grid {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.skill-card {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 17px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    transition: 0.25s;
+}
+
+.skill-card.unlocked {
+    border-color: var(--blue);
+
+    background: linear-gradient(
+        110deg,
+        #102a46,
+        #071629
+    );
+
+    box-shadow: 0 0 12px var(--glow);
+}
+
+.skill-card.locked {
+    opacity: 0.5;
+}
+
+.skill-card:hover {
+    border-color: var(--blue-light);
+}
+
+.skill-icon {
+    min-width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(40,169,255,0.1);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: var(--blue-light);
+
+    font-size: 22px;
+}
+
+.skill-info {
+    flex: 1;
+}
+
+.skill-info h3 {
+    color: var(--blue-light);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.skill-info p {
+    margin-top: 6px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.skill-status {
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+
+    color: var(--muted);
+}
+
+.skill-card.unlocked .skill-status {
+    color: #25ff9b;
+}
+
+
+/* ==========================================
+   SYSTEM UNLOCK ANIMATION
+========================================== */
+
+@keyframes unlockPulse {
+
+    0% {
+        box-shadow: 0 0 0 rgba(40,169,255,0);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(40,169,255,0.5);
+    }
+
+    100% {
+        box-shadow: 0 0 10px rgba(40,169,255,0.15);
+    }
+
+}
+
+.skill-card.unlocked,
+.achievement-card.unlocked {
+    animation: unlockPulse 1.5s ease;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 650px) {
+
+    .streak-card {
+        padding: 17px;
+        gap: 12px;
+    }
+
+    .streak-fire {
+        font-size: 30px;
+    }
+
+    .streak-info strong {
+        font-size: 15px;
+    }
+
+    .streak-best strong {
+        font-size: 21px;
+    }
+
+    .achievement-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+    }
+
+    .achievement-card {
+        padding: 13px;
+        min-height: 145px;
+    }
+
+    .achievement-card h3 {
+        font-size: 10px;
+    }
+
+    .achievement-card p {
+        font-size: 11px;
+    }
+
+    .skill-card {
+        padding: 13px;
+        gap: 10px;
+    }
+
+    .skill-icon {
+        min-width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .skill-info h3 {
+        font-size: 10px;
+    }
+
+    .skill-info p {
+        font-size: 11px;
+    }
+
+    .skill-status {
+        font-size: 9px;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL PHONE SUPPORT
+========================================== */
+
+@media (max-width: 360px) {
+
+    .achievement-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .achievement-card {
+        min-height: 120px;
+    }
+
+    .streak-card {
+        gap: 9px;
+    }
+
+}
+
+/* ==========================================
+   PHASE 2.2 — STREAKS, ACHIEVEMENTS & SKILLS
+========================================== */
+
+/* STREAK SYSTEM */
+
+.streak-section,
+.achievement-section,
+.skills-section {
+    margin-top: 35px;
+}
+
+.streak-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 22px;
+
+    background: linear-gradient(
+        120deg,
+        #102c4d,
+        #071629
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 0 18px var(--glow);
+}
+
+.streak-fire {
+    font-size: 35px;
+}
+
+.streak-info {
+    flex: 1;
+}
+
+.streak-info strong {
+    display: block;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+
+    color: var(--blue-light);
+}
+
+.streak-info p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.streak-best {
+    text-align: center;
+}
+
+.streak-best span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.streak-best strong {
+    display: block;
+    color: var(--blue-light);
+    font-size: 22px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.streak-message {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* ACHIEVEMENT SYSTEM */
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.achievement-card {
+    padding: 17px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    transition: 0.25s;
+}
+
+.achievement-card.unlocked {
+    border-color: #25baff;
+
+    box-shadow: 0 0 12px var(--glow);
+}
+
+.achievement-icon {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.achievement-card h3 {
+    color: var(--blue-light);
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+}
+
+.achievement-card p {
+    color: var(--muted);
+    font-size: 12px;
+
+    margin-top: 7px;
+}
+
+.achievement-status {
+    display: inline-block;
+
+    margin-top: 12px;
+    padding: 5px 9px;
+
+    border-radius: 5px;
+
+    background: #142a40;
+
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.achievement-card.unlocked .achievement-status {
+    background: rgba(37, 255, 155, 0.12);
+    color: #25ff9b;
+}
+
+
+/* SKILL SYSTEM */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.skill-card {
+    padding: 18px;
+
+    background: linear-gradient(
+        145deg,
+        #10243c,
+        #071426
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.skill-card.unlocked {
+    border-color: var(--blue);
+    box-shadow: 0 0 14px var(--glow);
+}
+
+.skill-icon {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    color: var(--blue-light);
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 12px;
+
+    margin-top: 7px;
+}
+
+.skill-status {
+    display: inline-block;
+
+    margin-top: 12px;
+
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.skill-card.unlocked .skill-status {
+    color: #25ff9b;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 500px) {
+
+    .achievement-grid,
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+    }
+
+    .achievement-card,
+    .skill-card {
+        padding: 13px;
+    }
+
+    .streak-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+}
+/* =========================================
+   GLOBAL FONT SIZE IMPROVEMENTS
+========================================= */
+
+/* Main interface text */
+body {
+    font-size: 17px;
+}
+
+/* Main headings */
+h1 {
+    font-size: 32px;
+}
+
+h2 {
+    font-size: 26px;
+}
+
+h3 {
+    font-size: 21px;
+}
+
+/* Paragraphs and general text */
+p,
+span,
+label,
+li {
+    font-size: 17px;
+}
+
+/* Buttons */
+button {
+    font-size: 16px;
+}
+
+/* Inputs */
+input,
+select,
+textarea {
+    font-size: 16px;
+}
+
+/* Quest cards */
+.quest-card {
+    font-size: 17px;
+}
+
+/* Navigation */
+nav,
+nav a {
+    font-size: 17px;
+}
+
+/* Dashboard statistics */
+.stat-value,
+.stat-label {
+    font-size: 18px;
+}
+
+/* Profile and achievement text */
+.profile-card,
+.achievement-card,
+.skill-card {
+    font-size: 17px;
+}
+
+/* XP and level information */
+#xpText,
+#playerLevel,
+#profileLevel {
+    font-size: 20px;
+}
+/* =========================================
+   QUEST CARD TYPOGRAPHY IMPROVEMENT
+========================================= */
+
+.quest-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.quest-card p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.quest-card button {
+    font-size: 17px;
+    font-weight: 600;
+    padding: 12px 20px;
+}
+
+.quest-card .xp,
+.quest-card .reward,
+.quest-card .difficulty {
+    font-size: 16px;
+    font-weight: 600;
+}
+/* =========================================
+   PLAYER LEVEL AND XP DISPLAY
+========================================= */
+
+#playerLevel {
+    font-size: 36px;
+    font-weight: 800;
+}
+
+#profileLevel {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+#profileRank {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+#xpText {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#xpProgress {
+    height: 14px;
+}
+
+/* Player title */
+#playerTitle {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Total XP and quest statistics */
+#totalXP,
+#totalQuests {
+    font-size: 24px;
+    font-weight: 800;
+}
+/* =========================================
+   STREAK, ACHIEVEMENTS AND SKILLS
+========================================= */
+
+/* Streak */
+#currentStreak,
+#bestStreak {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+#streakMessage {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* Achievement section */
+#achievementCount {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+#achievementList {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* Skill section */
+#skillList {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* Achievement and skill cards */
+.achievement-card,
+.skill-card {
+    padding: 18px;
+}
+
+.achievement-card h3,
+.skill-card h3 {
+    font-size: 20px;
+}
+
+.achievement-card p,
+.skill-card p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+/* =========================================
+   SIDEBAR AND SECTION HEADINGS
+========================================= */
+
+/* Sidebar navigation */
+.sidebar a,
+.sidebar button,
+nav a {
+    font-size: 18px;
+    font-weight: 600;
+    padding: 14px 16px;
+}
+
+/* Main section headings */
+section h2,
+.dashboard h2 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+/* Small section headings */
+section h3,
+.dashboard h3 {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* Quest count and completion percentage */
+#questCount,
+#completionPercent {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* Notification text */
+#notificationText {
+    font-size: 17px;
+    line-height: 1.5;
+}
+/* =========================================
+   THE SYSTEM — RESPONSIVE LAYOUT FIX
+========================================= */
+
+/* Main dashboard width */
+.system-container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 28px 110px;
+}
+
+/* Better desktop card layout */
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Prevent text from overflowing cards */
+.achievement-card,
+.skill-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.achievement-card h3,
+.skill-card h3 {
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.achievement-card p,
+.skill-card p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   TABLET AND MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .system-container {
+        width: 100%;
+        padding: 16px 14px 100px;
+    }
+
+    .player-card {
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 16px;
+    }
+
+    .achievement-grid,
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .achievement-card,
+    .skill-card {
+        width: 100%;
+        padding: 17px;
+    }
+
+    .achievement-card h3,
+    .skill-card h3 {
+        font-size: 18px;
+    }
+
+    .achievement-card p,
+    .skill-card p {
+        font-size: 16px;
+    }
+
+    .streak-card {
+        flex-wrap: wrap;
+    }
+
+    .top-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .system-container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .player-card {
+        padding: 12px;
+    }
+
+    .achievement-card,
+    .skill-card {
+        padding: 14px;
+    }
+
+    .achievement-card h3,
+    .skill-card h3 {
+        font-size: 16px;
+    }
+}
